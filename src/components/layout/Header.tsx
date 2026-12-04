@@ -3,72 +3,99 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Globe, Mail, Menu, Phone, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Mail, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { company, nav } from "@/lib/content";
 
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
 export function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+
+  // Close the mobile menu whenever the route changes.
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-lg transition-[border-color,box-shadow] duration-300 ${
         scrolled || open
-          ? "border-b border-line/80 bg-white/95 shadow-[0_12px_36px_-20px_rgba(11,30,51,0.25)] backdrop-blur-xl"
-          : "bg-white/80 backdrop-blur-md"
+          ? "border-line shadow-[0_8px_24px_-18px_rgba(7,20,34,0.35)]"
+          : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between px-5 sm:px-8">
+      <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
         <Logo priority />
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-1 rounded-full border border-line/60 bg-canvas/80 p-1.5 backdrop-blur-md md:flex">
-          {nav.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative rounded-full px-4 py-1.5 text-xs font-semibold tracking-tight transition-all duration-200 ${
-                  active
-                    ? "bg-navy text-white shadow-sm"
-                    : "text-navy/70 hover:bg-white hover:text-navy"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {nav.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                      active ? "text-navy" : "text-body hover:text-navy"
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden
+                      className={`absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-brand transition-opacity ${
+                        active ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
-        {/* Global Market indicator + CTA */}
-        <div className="hidden items-center gap-4 lg:flex">
-          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1 text-[0.7rem] font-semibold text-navy/80">
-            <Globe size={13} className="text-brand" />
-            <span>SA · AE · UK · US</span>
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:block">
+            <Button href="/contact">
+              Let&apos;s Talk
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+            </Button>
           </div>
-          <Button href="/contact">
-            Start a Program <ArrowRight size={14} />
-          </Button>
-        </div>
-
-        {/* Mobile menu trigger */}
-        <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-navy shadow-sm transition-colors hover:bg-canvas"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-navy transition-colors hover:bg-canvas lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -76,60 +103,45 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-line bg-white shadow-2xl md:hidden"
-          >
-            <div className="flex flex-col gap-2 px-6 py-6">
-              <div className="mb-2 flex items-center justify-between rounded-xl bg-canvas p-3">
-                <span className="text-xs font-semibold text-muted">Global Operations</span>
-                <span className="text-xs font-bold text-navy">Riyadh · Dubai · London · NYC</span>
-              </div>
-
-              {nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-                    pathname === item.href
-                      ? "bg-navy text-white"
-                      : "text-navy hover:bg-canvas"
-                  }`}
-                >
-                  {item.label}
-                  <ArrowRight size={14} className="opacity-50" />
-                </Link>
-              ))}
-
-              <div className="mt-4 border-t border-line pt-4 space-y-2 text-xs text-muted">
-                <div className="flex items-center gap-2">
-                  <Mail size={14} className="text-brand" />
-                  <a href={`mailto:${company.email}`} className="text-navy font-medium">
-                    {company.email}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone size={14} className="text-brand" />
-                  <span className="text-navy font-medium">{company.saudiPhone}</span>
-                  <span className="text-muted">(KSA)</span>
-                </div>
-              </div>
-
-              <div onClick={() => setOpen(false)}>
-                <Button href="/contact" className="mt-4 w-full">
-                  Initiate Project Brief
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {open ? (
+        <div
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-white lg:hidden"
+        >
+          <nav aria-label="Mobile" className="container-x py-6">
+            <ul className="divide-y divide-line">
+              {nav.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between py-4 font-display text-lg font-semibold ${
+                        active ? "text-brand-deep" : "text-navy"
+                      }`}
+                    >
+                      {item.label}
+                      <ArrowRight size={18} className="text-muted" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <Button href="/contact" size="lg" className="mt-8 w-full" onClick={() => setOpen(false)}>
+              Let&apos;s Talk <ArrowRight size={16} />
+            </Button>
+            <a
+              href={`mailto:${company.email}`}
+              className="mt-6 flex items-center justify-center gap-2 break-all text-sm text-body"
+            >
+              <Mail size={16} className="shrink-0 text-brand" />
+              {company.email}
+            </a>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

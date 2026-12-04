@@ -1,104 +1,51 @@
-import type { Metadata } from "next";
-import { Mail, Phone, ShieldCheck } from "lucide-react";
-import { company } from "@/lib/content";
-import { ContactForm } from "./ContactForm";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { company, faqs } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact & Enterprise Brief Submission",
-  description:
-    "Initiate an enterprise software project brief with Auvrion Technologies. Serving Saudi Arabia, UAE, UK, and USA under bilateral NDA.",
-};
+export const metadata = pageMetadata({
+  title: "Contact",
+  description: `Start a project with AUVRION TECHNOLOGIES. Send us your project details or email ${company.email}.`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-canvas to-white py-16 sm:py-24">
-      <div className="pointer-events-none absolute inset-0 grid-overlay opacity-60" />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
-        {/* Left Column: Direct Regional Contacts */}
-        <div>
-          <span className="eyebrow">Enterprise Procurement & Inquiries</span>
-          <h1 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.04em] text-navy sm:text-5xl">
-            Start a project with Auvrion.
-          </h1>
-          <p className="mt-4 leading-relaxed text-muted sm:text-lg">
-            Share your platform roadmap, system constraints, or sovereign compliance needs.
-            Every brief is evaluated directly by a senior engineering partner — never an automated sales funnel.
-          </p>
+    <>
+      <ContactSection as="h1" />
 
-          <div className="mt-10 rounded-3xl border border-line bg-white p-6 shadow-sm space-y-6">
-            <div>
-              <p className="font-display text-xs font-bold uppercase tracking-wider text-brand-deep">
-                Official Correspondence
-              </p>
-              <div className="mt-2 flex items-center gap-2">
-                <Mail size={16} className="text-brand shrink-0" />
-                <a
-                  href={`mailto:${company.email}`}
-                  className="font-display text-base font-bold text-navy hover:text-brand-deep"
-                >
-                  {company.email}
-                </a>
-              </div>
-            </div>
-
-            <div className="border-t border-line/60 pt-6">
-              <p className="font-display text-xs font-bold uppercase tracking-wider text-brand-deep">
-                Direct Regional Desk Lines
-              </p>
-              <div className="mt-3 space-y-2.5 text-xs text-navy font-semibold">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-muted">
-                    <Phone size={14} className="text-brand" /> Saudi Arabia (KSA):
-                  </span>
-                  <span>{company.saudiPhone}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-muted">
-                    <Phone size={14} className="text-brand" /> United Arab Emirates:
-                  </span>
-                  <span>{company.phone}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-muted">
-                    <Phone size={14} className="text-brand" /> United Kingdom:
-                  </span>
-                  <span>{company.ukPhone}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-muted">
-                    <Phone size={14} className="text-brand" /> United States:
-                  </span>
-                  <span>{company.usPhone}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="border-t border-line/60 pt-6">
-              <p className="font-display text-xs font-bold uppercase tracking-wider text-brand-deep">
-                Regional Hub Locations
-              </p>
-              <div className="mt-3 space-y-2 text-xs">
-                {company.hubs.map((hub) => (
-                  <div key={hub.city} className="flex items-center justify-between">
-                    <span className="font-bold text-navy">{hub.city}</span>
-                    <span className="text-muted">{hub.address}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+      <section className="section border-t border-line bg-canvas">
+        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">FAQ</p>
+            <h2 className="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-navy sm:text-4xl">
+              Common questions
+            </h2>
+            <p className="mt-4 leading-relaxed text-body">
+              Anything else? Email{" "}
+              <a href={`mailto:${company.email}`} className="break-all font-semibold text-brand-deep hover:underline">
+                {company.email}
+              </a>
+              .
+            </p>
           </div>
-
-          <div className="mt-6 flex items-center gap-2 text-xs text-muted">
-            <ShieldCheck size={16} className="text-emerald-600" />
-            <span>All communications protected by strict mutual non-disclosure.</span>
+          <div className="divide-y divide-line border-y border-line lg:col-span-8">
+            {faqs.map((f) => (
+              <details key={f.question} className="group py-6 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-display text-lg font-semibold tracking-tight text-navy">
+                  {f.question}
+                  <span
+                    aria-hidden
+                    className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line text-brand-deep transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-2xl leading-relaxed text-body">{f.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
-
-        {/* Right Column: Contact Form */}
-        <div>
-          <ContactForm />
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

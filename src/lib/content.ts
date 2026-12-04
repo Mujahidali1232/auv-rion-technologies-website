@@ -1,456 +1,521 @@
+/**
+ * Site content for AUVRION TECHNOLOGIES.
+ *
+ * Accuracy policy: only verified company information belongs here.
+ * Do not add phone numbers, office addresses, branches, certifications,
+ * partnerships, testimonials, client logos, team members or metrics unless
+ * they are real and verified.
+ */
+
 export const company = {
   name: "Auvrion Technologies",
+  legalName: "AUVRION TECHNOLOGIES",
   shortName: "Auvrion",
-  tagline: "Technology Beyond Limits.",
+  tagline: "Technology Beyond Limits",
+  positioning: "Software Development & Digital Technology Solutions",
   description:
-    "Auvrion Technologies is an international software development company that designs, architects, and scales mission-critical digital platforms for enterprises, sovereign entities, and ambitious organizations across Saudi Arabia, the UAE, the UK, and the USA.",
-  email: "contact@auvrion.tech",
-  phone: "+971 4 288 9120",
-  saudiPhone: "+966 11 480 3210",
-  ukPhone: "+44 20 7946 0920",
-  usPhone: "+1 212 901 8430",
-  markets: [
-    { name: "Saudi Arabia", code: "SA", flag: "🇸🇦", focus: "Vision 2030, Giga-projects & In-Kingdom Data Sovereignty" },
-    { name: "United Arab Emirates", code: "AE", flag: "🇦🇪", focus: "Dubai Future Economy, DIFC/ADGM Fintech & AI Platforms" },
-    { name: "United Kingdom", code: "UK", flag: "🇬🇧", focus: "London Financial Services, Healthtech & Enterprise Scale" },
-    { name: "United States", code: "US", flag: "🇺🇸", focus: "Silicon Valley Architecture, Cloud Scalability & Fortune 500" },
-  ],
-  hubs: [
-    {
-      city: "Riyadh",
-      region: "Saudi Arabia",
-      timezone: "AST (UTC+3)",
-      address: "King Fahd Road, Al Olaya District",
-      badge: "KSA Regional HQ",
-      offsetHours: 3,
-    },
-    {
-      city: "Dubai",
-      region: "United Arab Emirates",
-      timezone: "GST (UTC+4)",
-      address: "Dubai International Financial Centre (DIFC)",
-      badge: "Middle East Innovation Hub",
-      offsetHours: 4,
-    },
-    {
-      city: "London",
-      region: "United Kingdom",
-      timezone: "GMT / BST (UTC+0)",
-      address: "100 Bishopsgate, City of London",
-      badge: "European Delivery Centre",
-      offsetHours: 0,
-    },
-    {
-      city: "New York",
-      region: "United States",
-      timezone: "EST (UTC-5)",
-      address: "One World Trade Center, Manhattan",
-      badge: "Americas Client Practice",
-      offsetHours: -5,
-    },
-  ],
+    "AUVRION TECHNOLOGIES is a software development company building websites, web and mobile applications, custom software and automation for startups, businesses and organizations worldwide.",
+  shortDescription:
+    "Software development and digital technology solutions for startups, businesses and organizations worldwide.",
+  email: "AuvrionTechnologies@gmail.com",
+  location: "Pakistan",
 };
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Capabilities" },
-  { href: "/work", label: "Selected Work" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact & Brief" },
+  { href: "/services", label: "Services" },
+  { href: "/industries", label: "Industries" },
+  { href: "/work", label: "Our Work" },
+  { href: "/technologies", label: "Technologies" },
+  { href: "/contact", label: "Contact" },
 ];
 
-export const certifications = [
-  { name: "ISO/IEC 27001", description: "Information Security Management Standard" },
-  { name: "SOC 2 Type II", description: "Audited Security, Availability & Confidentiality" },
-  { name: "Saudi NCA ECC", description: "National Cybersecurity Authority Essential Controls Compliant" },
-  { name: "UK & EU GDPR", description: "Strict Data Protection & Privacy Governance" },
-];
+/* ------------------------------------------------------------------ */
+/* About                                                               */
+/* ------------------------------------------------------------------ */
 
-export const services = [
+export const approach = [
   {
-    slug: "product-engineering",
-    title: "Product & Platform Engineering",
-    tagline: "High-velocity product development from concept to global scale.",
-    summary:
-      "End-to-end digital product creation for web, mobile, and cloud environments. We bridge customer experience and bulletproof technical architecture.",
-    icon: "Layers",
-    metrics: "40% faster time-to-market",
-    details: [
-      "Discovery, product strategy and roadmap definition",
-      "Full-stack web applications (Next.js, React, Node.js, Go)",
-      "High-performance native mobile apps (iOS Swift, Android Kotlin, React Native)",
-      "Design systems and component libraries (Figma to code)",
-      "Micro-frontends and distributed frontend architectures",
-      "Bilingual interfaces with native Arabic RTL typography",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "Node.js", "Go", "Tailwind CSS", "React Native"],
+    title: "Understand the business",
+    copy: "Every engagement starts with your goals, users and constraints — not with a technology choice.",
   },
   {
-    slug: "enterprise",
-    title: "Enterprise Systems & Core Infrastructure",
-    tagline: "Resilient backend engines designed for mission-critical operations.",
-    summary:
-      "We design and build secure, scalable systems that power operations, complex workflows, and enterprise digital transformations across distributed workforces.",
-    icon: "Server",
-    metrics: "99.999% system availability",
-    details: [
-      "Custom ERP, CRM, and bespoke operational platforms",
-      "Event-driven microservices architecture (Kafka, RabbitMQ)",
-      "Legacy system modernization and non-disruptive migration",
-      "Complex third-party API integration and middleware",
-      "Role-based access control (RBAC), multi-tenancy and audit trails",
-      "High-throughput transactional databases (PostgreSQL, Redis, ClickHouse)",
-    ],
-    tech: ["Go", "Python", "Rust", "Java / Spring", "PostgreSQL", "Apache Kafka", "Redis"],
+    title: "Plan the right solution",
+    copy: "We define scope, architecture and milestones so cost, timeline and trade-offs are clear before development begins.",
   },
   {
-    slug: "cloud",
-    title: "Cloud Architecture, DevOps & SRE",
-    tagline: "Cloud-native foundations built to withstand international traffic.",
-    summary:
-      "Modernize your delivery pipeline with automated infrastructure, zero-trust security postures, and proactive observability engineered for zero downtime.",
-    icon: "Cloud",
-    metrics: "Sub-second failover & multi-region deployment",
-    details: [
-      "Multi-cloud and hybrid architecture (AWS, Microsoft Azure, Google Cloud)",
-      "In-Kingdom cloud deployment (Oracle Cloud Saudi, Alibaba Cloud KSA, Azure UAE)",
-      "Infrastructure as Code (Terraform, Pulumi, Ansible)",
-      "Kubernetes orchestration, containerization and service mesh",
-      "Automated CI/CD pipelines with continuous security scanning (DevSecOps)",
-      "Site Reliability Engineering (SRE), tracing, and 24/7 observability (OpenTelemetry)",
-    ],
-    tech: ["AWS", "Azure", "GCP", "Kubernetes", "Terraform", "Docker", "Prometheus"],
+    title: "Design for the user",
+    copy: "Interfaces are designed around real tasks, with responsive layouts and a consistent design system.",
   },
   {
-    slug: "ai-data",
-    title: "Applied AI, LLMs & Sovereign Data",
-    tagline: "Turn organizational data into real competitive advantage.",
-    summary:
-      "We build production-ready artificial intelligence products, intelligent agentic workflows, and governed data platforms that drive tangible business value.",
-    icon: "Cpu",
-    metrics: "Production-grade latency & private model hosting",
-    details: [
-      "Enterprise Retrieval-Augmented Generation (RAG) with local embedding",
-      "Autonomous AI agents and intelligent document workflow automation",
-      "Fine-tuned private LLM deployment in sovereign VPC environments",
-      "Data lakes, real-time analytics streaming and ETL pipelines",
-      "Bilingual Arabic/English Natural Language Processing models",
-      "Ethical AI guardrails, model evaluation and privacy compliance",
-    ],
-    tech: ["Python", "PyTorch", "LangChain", "LlamaIndex", "Milvus", "Pinecone", "Snowflake"],
+    title: "Engineer for scale",
+    copy: "Clean, typed, maintainable code on proven frameworks, structured so the product can grow after launch.",
   },
   {
-    slug: "fintech",
-    title: "Fintech, Wealthtech & Digital Banking",
-    tagline: "Bank-grade security and frictionless customer journeys.",
-    summary:
-      "Specialized financial software engineering for digital banks, asset managers, payment gateways, and trading platforms across GCC, UK, and US regulatory standards.",
-    icon: "ShieldCheck",
-    metrics: "$14B+ in digital transactions processed",
-    details: [
-      "Private wealth and institutional investment portals",
-      "Core banking integrations and Open Banking API gateways",
-      "Payment orchestration, fraud detection, and instant settlement",
-      "PCI-DSS compliant architectures and tokenized security",
-      "CBUAE, Saudi Central Bank (SAMA), and UK FCA regulatory alignment",
-      "Real-time financial analytics, KYC/AML automated verification",
-    ],
-    tech: ["Event Sourcing", "PostgreSQL", "mTLS", "HashiCorp Vault", "Go", "Next.js"],
-  },
-  {
-    slug: "advisory",
-    title: "Technical Advisory & Strategic Leadership",
-    tagline: "Senior architects and engineering leaders at your decision table.",
-    summary:
-      "Fractional CTO advisory, technical due diligence, architecture audits, and dedicated engineering pods for programs where delivery failure is not an option.",
-    icon: "Compass",
-    metrics: "100% senior-led delivery pods",
-    details: [
-      "Enterprise architecture roadmaps and tech stack selection",
-      "Codebase quality audits and vulnerability assessments",
-      "Digital transformation program governance for C-suite and boards",
-      "Senior engineer augmentation and specialized delivery pods",
-      "Vendor and legacy system rationalization",
-      "Transition management and knowledge transfer to in-house teams",
-    ],
-    tech: ["Architecture Review", "Security Audits", "Team Pods", "CTO Advisory"],
+    title: "Deliver and support",
+    copy: "We test, deploy and stay available for maintenance, improvements and the next phase of the product.",
   },
 ];
 
-export const industries = [
+/* ------------------------------------------------------------------ */
+/* Services                                                            */
+/* ------------------------------------------------------------------ */
+
+export type ServiceIcon =
+  | "web"
+  | "mobile"
+  | "software"
+  | "automation"
+  | "design"
+  | "commerce"
+  | "api";
+
+export type Service = {
+  slug: string;
+  number: string;
+  title: string;
+  icon: ServiceIcon;
+  summary: string;
+  offerings: string[];
+  stack: string[];
+};
+
+export const services: Service[] = [
   {
-    title: "Government & Sovereign Entities",
-    region: "Saudi Arabia & UAE",
-    copy: "National service portals, digital identity frameworks, municipal platforms, and sovereign citizen experience systems aligned with Vision 2030.",
-    badge: "Sovereign Tier",
+    slug: "web-development",
+    number: "01",
+    title: "Web Development",
+    icon: "web",
+    summary:
+      "Fast, secure and responsive websites and web applications — from corporate sites to complex, data-driven platforms.",
+    offerings: [
+      "Business websites",
+      "Custom web applications",
+      "React and Next.js development",
+      "Enterprise web solutions",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel"],
   },
   {
-    title: "Banking, Wealth & Fintech",
-    region: "GCC, UK & USA",
-    copy: "Client onboarding portals, private wealth dashboards, Open Banking gateways, and high-frequency trading platforms under strict regulatory oversight.",
-    badge: "FCA & SAMA Compliant",
+    slug: "mobile-development",
+    number: "02",
+    title: "Mobile Application Development",
+    icon: "mobile",
+    summary:
+      "Mobile applications built around your business processes, connected to the systems and data you already use.",
+    offerings: [
+      "Modern mobile applications",
+      "Business-focused mobile solutions",
+      "Application integration",
+    ],
+    stack: [],
   },
   {
-    title: "Energy, Utilities & Industrials",
-    region: "Saudi Arabia & International",
-    copy: "IoT operational intelligence, SCADA telemetry streaming, predictive maintenance software, and field-to-executive dashboard ecosystems.",
-    badge: "Mission Critical",
+    slug: "custom-software",
+    number: "03",
+    title: "Custom Software Development",
+    icon: "software",
+    summary:
+      "Software shaped to how your organization actually works, replacing spreadsheets and disconnected tools with one platform.",
+    offerings: [
+      "Tailored business software",
+      "Custom platforms",
+      "Workflow-based applications",
+    ],
+    stack: ["Laravel", "PHP", "Node.js", "MySQL"],
   },
   {
-    title: "Healthcare & Life Sciences",
-    region: "US, UK & GCC",
-    copy: "Care coordination suites, clinical workflow engines, telemedicine systems, and patient records exchange built to HIPAA and local health ministry guidelines.",
-    badge: "HIPAA / MOH Certified",
+    slug: "ai-automation",
+    number: "04",
+    title: "AI & Business Automation",
+    icon: "automation",
+    summary:
+      "Practical AI and automation that remove repetitive work and connect the tools your teams rely on every day.",
+    offerings: [
+      "AI-powered solutions",
+      "Workflow automation",
+      "Intelligent integrations",
+    ],
+    stack: ["Node.js", "REST APIs", "TypeScript"],
   },
   {
-    title: "Supply Chain & Intelligent Logistics",
-    region: "Global Hubs",
-    copy: "Fleet telematics, automated warehouse management, cross-border customs orchestration, and end-to-end supply chain visibility platforms.",
-    badge: "Real-Time Telemetry",
+    slug: "ui-ux-design",
+    number: "05",
+    title: "UI/UX Design",
+    icon: "design",
+    summary:
+      "Clear, usable interfaces and design systems that keep products consistent as they grow.",
+    offerings: [
+      "User experience strategy",
+      "Interface design",
+      "Responsive design systems",
+    ],
+    stack: ["Figma", "Tailwind CSS"],
   },
   {
-    title: "Enterprise SaaS & High-Growth Tech",
-    region: "USA, UK & International",
-    copy: "Multi-tenant cloud architectures, self-service enterprise platforms, developer APIs, and billing engines engineered to scale from series A to IPO.",
-    badge: "High Concurrency",
+    slug: "ecommerce",
+    number: "06",
+    title: "E-commerce Development",
+    icon: "commerce",
+    summary:
+      "Online stores and commerce platforms built for conversion, easy management and integration with your operations.",
+    offerings: [
+      "Custom online stores",
+      "E-commerce platforms",
+      "Business integrations",
+    ],
+    stack: ["Next.js", "Laravel", "WordPress", "MySQL"],
+  },
+  {
+    slug: "api-integration",
+    number: "07",
+    title: "API & System Integration",
+    icon: "api",
+    summary:
+      "Reliable APIs and integrations that let your applications, services and data work together.",
+    offerings: [
+      "REST API development",
+      "Third-party integrations",
+      "Backend connectivity",
+    ],
+    stack: ["Node.js", "Laravel", "PHP", "REST APIs"],
   },
 ];
 
-export const process = [
-  {
-    step: "01",
-    phase: "Discovery & Blueprint",
-    title: "Understand & Architect",
-    timeline: "Weeks 1–2",
-    copy: "We analyze your business objectives, technical constraints, regulatory requirements, and user journeys. We produce an architectural blueprint before writing code.",
-    deliverables: ["Architecture blueprint", "Risk & compliance audit", "Interactive prototype", "Delivery milestones"],
-  },
-  {
-    step: "02",
-    phase: "Sprint Velocity",
-    title: "Production-Grade Engineering",
-    timeline: "Weeks 3–10",
-    copy: "Senior engineers work in two-week agile sprints. You receive live staging deployments, transparent Git commits, automated test coverage, and weekly demos.",
-    deliverables: ["Bi-weekly releases", "Automated CI/CD pipeline", "Clean, typed codebase", "Security scan reports"],
-  },
-  {
-    step: "03",
-    phase: "Security & Hardening",
-    title: "Validation & Governance",
-    timeline: "Weeks 11–12",
-    copy: "Rigorous penetration testing, multi-region load testing, bilingual UX polish, and compliance verification ensuring bank-grade stability and zero-day readiness.",
-    deliverables: ["Third-party penetration report", "Load testing results", "Compliance verification", "Disaster recovery plan"],
-  },
-  {
-    step: "04",
-    phase: "Global Scale",
-    title: "Launch, Scale & Transfer",
-    timeline: "Continuous",
-    copy: "Flawless zero-downtime production deployment, 24/7 observability handoff, comprehensive documentation, and smooth knowledge transfer to your team.",
-    deliverables: ["Production rollout", "Full IP assignment", "Observability suite", "Team training sessions"],
-  },
-];
+/* ------------------------------------------------------------------ */
+/* Industries                                                          */
+/* ------------------------------------------------------------------ */
 
-export const work = [
+export type IndustryIcon =
+  | "manufacturing"
+  | "energy"
+  | "retail"
+  | "education"
+  | "healthcare"
+  | "startups"
+  | "services";
+
+export type Industry = {
+  slug: string;
+  title: string;
+  icon: IndustryIcon;
+  copy: string;
+  focus: string[];
+  /** Slug of a delivered project in this sector, when one exists. */
+  relatedProject?: string;
+};
+
+export const industries: Industry[] = [
   {
-    slug: "national-services",
-    sector: "Public Sector & Sovereign Digital Platform",
-    client: "National Digital Government Authority · GCC",
-    location: "Riyadh & Abu Dhabi",
-    title: "Sovereign Citizen & Business Services Portal",
-    summary:
-      "A unified, bilingual digital ecosystem serving millions of residents and commercial entities. Engineered with micro-frontends, localized single sign-on (SSO), and bank-grade data encryption.",
-    challenge:
-      "Fragmented legacy agency portals causing slow citizen resolution times, inconsistent accessibility, and inability to handle national holiday traffic spikes.",
-    solution:
-      "Architected a Next.js and distributed Go microservices platform with localized Arabic typography, multi-region failover, and strict NCA ECC compliance.",
-    metrics: [
-      { label: "Active Monthly Users", value: "12M+" },
-      { label: "Uptime Reliability", value: "99.998%" },
-      { label: "Service Completion Speed", value: "4.8x Faster" },
-      { label: "Peak Concurrency", value: "250K Req/s" },
-    ],
-    outcome:
-      "Unified 42 government services into one intuitive platform, reduced citizen support tickets by 64%, and achieved full regulatory accreditation.",
-    tech: ["Next.js", "Go", "PostgreSQL", "Kafka", "Kubernetes", "Tailwind CSS"],
-    featured: true,
-  },
-  {
-    slug: "wealth",
-    sector: "Financial Services & Asset Management",
-    client: "Premier Private Wealth Bank · London & Dubai",
-    location: "London & Dubai (DIFC)",
-    title: "Next-Generation Wealth & Portfolio Advisory Suite",
-    summary:
-      "A bespoke operating platform connecting ultra-high-net-worth clients, family offices, and wealth managers with real-time portfolio analytics, secure document exchange, and AI market briefings.",
-    challenge:
-      "Advisors were toggling between 6 disjointed tools, creating delays in portfolio rebalancing and poor digital touchpoints for international clients.",
-    solution:
-      "Engineered an ultra-fast, encrypted web and tablet application with sub-50ms market data streaming, biometric authorization, and multi-currency reporting.",
-    metrics: [
-      { label: "AUM Monitored", value: "$14.2B" },
-      { label: "Client Onboarding Time", value: "Reduced 70%" },
-      { label: "Data Latency", value: "< 45ms" },
-      { label: "Security Vulnerabilities", value: "0" },
-    ],
-    outcome:
-      "Replaced 6 legacy tools with a unified executive interface, adopted by 100% of wealth advisors and praised in European wealthtech awards.",
-    tech: ["React", "TypeScript", "Python", "ClickHouse", "WebSockets", "Docker"],
-    featured: true,
+    slug: "manufacturing",
+    title: "Manufacturing",
+    icon: "manufacturing",
+    copy: "Systems that bring visibility to production, inventory and operations, and websites that present industrial capability clearly.",
+    focus: ["Operations dashboards", "Inventory & order tracking", "Corporate websites"],
   },
   {
     slug: "energy",
-    sector: "Energy, Utilities & Industrial SCADA",
-    client: "Global Energy & Infrastructure Operator",
-    location: "Khobar & Houston",
-    title: "Real-Time Telemetry & Industrial Intelligence Suite",
-    summary:
-      "High-throughput SCADA telemetry collection, edge computing integration, and predictive maintenance dashboards for offshore and pipeline facilities.",
-    challenge:
-      "Field sensor data arrived with a 4-hour delay, preventing proactive maintenance and costing millions in unexpected hardware downtime.",
-    solution:
-      "Deployed distributed Kafka ingestion pipelines and Rust edge micro-nodes capable of processing 2.5 million sensor events per second with instant anomaly alerts.",
-    metrics: [
-      { label: "Events Processed", value: "2.5M / sec" },
-      { label: "Telemetry Delay", value: "Reduced to < 1.2s" },
-      { label: "Unscheduled Downtime", value: "-38%" },
-      { label: "OPEX Saved", value: "$18.4M" },
-    ],
-    outcome:
-      "Delivered real-time operational visibility from field valves to boardroom command centers, preventing 14 major pipeline outages in the first year.",
-    tech: ["Rust", "Apache Kafka", "TimescaleDB", "React", "Grafana", "AWS IoT Core"],
-    featured: true,
+    title: "Energy & Power",
+    icon: "energy",
+    copy: "Digital platforms that explain complex technical products and turn interest into qualified project inquiries.",
+    focus: ["Product configurators", "Technical product websites", "Inquiry workflows"],
+    relatedProject: "ingenev",
   },
   {
-    slug: "health",
-    sector: "Healthcare Systems & Hospital Networks",
-    client: "Multi-State Clinical Provider Network",
-    location: "New York & Riyadh",
-    title: "Connected Clinical Operations & Patient Coordination Platform",
-    summary:
-      "An integrated clinical workflow engine that synchronizes scheduling, physician notes, diagnostic lab exchange, and patient messaging across 34 hospitals.",
-    challenge:
-      "Disparate EHR systems resulted in duplicated tests, clinical staff burnout, and missed patient follow-ups.",
-    solution:
-      "Engineered an HL7 FHIR-compliant interoperability bridge with an intuitive web platform for doctors and native mobile apps for patients.",
-    metrics: [
-      { label: "Patient Records Synced", value: "450K+" },
-      { label: "Staff Administrative Time", value: "-45%" },
-      { label: "No-Show Appointment Rate", value: "-28%" },
-      { label: "HIPAA & MOH Compliance", value: "100%" },
-    ],
-    outcome:
-      "Modernized care coordination for 34 medical centers, recognized for best-in-class clinical usability and patient trust.",
-    tech: ["Next.js", "Node.js", "GraphQL", "PostgreSQL", "HIPAA Compliant AWS"],
-    featured: true,
+    slug: "retail",
+    title: "E-commerce & Retail",
+    icon: "retail",
+    copy: "Online stores, booking engines and customer accounts that make buying simple and keep operations in sync.",
+    focus: ["Online stores", "Booking & reservations", "Payment & stock integrations"],
+    relatedProject: "yeyo",
+  },
+  {
+    slug: "education",
+    title: "Education",
+    icon: "education",
+    copy: "Portals for learning and knowledge institutions — catalogues, e-services and bilingual content for wide audiences.",
+    focus: ["E-service portals", "Bilingual content", "Learning platforms"],
+    relatedProject: "kapl",
+  },
+  {
+    slug: "healthcare",
+    title: "Healthcare",
+    icon: "healthcare",
+    copy: "Secure, role-based systems that help care providers manage staff, patients and daily operations.",
+    focus: ["Care management systems", "Role-based access", "Scheduling & records"],
+    relatedProject: "qhmc",
+  },
+  {
+    slug: "startups",
+    title: "Startups & Technology",
+    icon: "startups",
+    copy: "Focused MVPs and SaaS products that reach users quickly and are built to keep evolving.",
+    focus: ["MVP development", "SaaS platforms", "Product iteration"],
+  },
+  {
+    slug: "professional-services",
+    title: "Professional Services",
+    icon: "services",
+    copy: "Brand-led corporate websites and client tools for consulting, training and advisory firms.",
+    focus: ["Corporate websites", "Service portfolios", "Client portals"],
+    relatedProject: "mprog",
   },
 ];
 
-export const principles = [
+/* ------------------------------------------------------------------ */
+/* Projects — descriptions reflect only what each live site presents.  */
+/* Stack tags were verified from each site's public response headers   */
+/* and page source; leave `stack` empty when it cannot be verified.    */
+/* ------------------------------------------------------------------ */
+
+export type Project = {
+  slug: string;
+  name: string;
+  sector: string;
+  type: string;
+  url: string;
+  domain: string;
+  image: string;
+  imageAlt: string;
+  description: string;
+  scope: string[];
+  stack: string[];
+};
+
+export const projects: Project[] = [
   {
-    title: "Senior Architects from Kickoff to Scale",
-    copy: "We reject the agency model of pitching senior leaders and handing execution to juniors. Your project is architected and built by engineers with over a decade of production experience.",
+    slug: "ingenev",
+    name: "INGENEV",
+    sector: "Energy & Power",
+    type: "Corporate platform",
+    url: "https://ingenevpower.com/",
+    domain: "ingenevpower.com",
+    image: "/projects/ingenev.webp",
+    imageAlt: "INGENEV Power website homepage presenting modular power infrastructure",
+    description:
+      "Web platform for INGENEV, a provider of modular, behind-the-meter power for mission-critical facilities, with an interactive 3D product view, a solution configurator and a deployment inquiry flow.",
+    scope: ["Interactive 3D view", "Solution configurator", "Inquiry flow"],
+    stack: ["Next.js", "React", "Sanity CMS"],
   },
   {
-    title: "International Market & Sovereign Fluency",
-    copy: "We understand the nuances of GCC sovereign entities (NCA, SAMA, in-country data hosting), UK/European financial regulations (FCA, GDPR), and US enterprise security (SOC 2, HIPAA).",
+    slug: "yeyo",
+    name: "YEYO Rental",
+    sector: "Mobility & Car Rental",
+    type: "Booking platform",
+    url: "https://rental.yeyocar.com/",
+    domain: "rental.yeyocar.com",
+    image: "/projects/yeyo.webp",
+    imageAlt: "YEYO Rental booking platform homepage with pickup location and date search",
+    description:
+      "Online booking platform for a car rental service. Customers search by pickup location and dates, browse cars, vans and subscriptions, and manage their bookings in English or French.",
+    scope: ["Booking engine", "Fleet & subscriptions", "English / French"],
+    stack: ["PHP"],
   },
   {
-    title: "Commercial Discipline & Measurable ROI",
-    copy: "We do not build software for vanity. Every architectural decision is rooted in speed-to-market, operational resilience, total cost of ownership, and measurable business impact.",
+    slug: "qhmc",
+    name: "QHMC Pro",
+    sector: "Healthcare",
+    type: "Management system",
+    url: "https://qhmcpro.com/",
+    domain: "qhmcpro.com",
+    image: "/projects/qhmc.webp",
+    imageAlt: "QHMC Pro — Quality Homecare System sign-in screen",
+    description:
+      "Quality Homecare System, a secure web application for homecare agencies. Staff access the system through authenticated, role-based accounts.",
+    scope: ["Web application", "Secure sign-in", "Homecare operations"],
+    stack: ["Laravel", "PHP"],
   },
   {
-    title: "Full Intellectual Property Transfer",
-    copy: "Zero vendor lock-in. You own 100% of the code, intellectual property, documentation, and infrastructure keys from day one.",
+    slug: "kapl",
+    name: "KAPL",
+    sector: "Education & Culture",
+    type: "Institutional portal",
+    url: "https://kapl.org.sa/en",
+    domain: "kapl.org.sa",
+    image: "/projects/kapl.webp",
+    imageAlt: "King Abdulaziz Public Library website homepage",
+    description:
+      "Bilingual website for King Abdulaziz Public Library in Saudi Arabia, bringing together library services, e-services, catalogue and database search, and the library store.",
+    scope: ["E-services", "Catalogue search", "English / Arabic"],
+    stack: [],
+  },
+  {
+    slug: "mprog",
+    name: "MProG",
+    sector: "Professional Services",
+    type: "Corporate website",
+    url: "https://mprog-website.vercel.app/",
+    domain: "mprog-website.vercel.app",
+    image: "/projects/mprog.webp",
+    imageAlt: "Mobile Product Genius (MProG) website homepage",
+    description:
+      "Corporate website for Mobile Product Genius, an automotive training, consulting and events specialist, presenting its services and expertise in English and German.",
+    scope: ["Brand website", "Service portfolio", "English / German"],
+    stack: ["Next.js", "React"],
   },
 ];
 
-export const stats = [
-  { value: "4", label: "Global Regional Hubs", detail: "Riyadh · Dubai · London · New York" },
-  { value: "99.998%", label: "Average Platform Uptime", detail: "Mission-critical SLA standards" },
-  { value: "100%", label: "Senior Engineering Staffing", detail: "Zero junior bait-and-switch" },
-  { value: "Bilingual", label: "Native Arabic & English", detail: "RTL UX & sovereign compliance" },
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+
+/* ------------------------------------------------------------------ */
+/* Technologies                                                        */
+/* ------------------------------------------------------------------ */
+
+export type TechGroup = {
+  group: string;
+  description: string;
+  items: string[];
+};
+
+export const techStack: TechGroup[] = [
+  {
+    group: "Frontend",
+    description: "Responsive, accessible interfaces for the web.",
+    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
+  },
+  {
+    group: "Backend",
+    description: "Application logic, services and APIs.",
+    items: ["Node.js", "PHP", "Laravel", "REST APIs"],
+  },
+  {
+    group: "Mobile App Development",
+    description: "Cross-platform and native mobile applications.",
+    items: ["React Native", "Flutter", "Android Development", "iOS Development"],
+  },
+  {
+    group: "Database",
+    description: "Structured, reliable data.",
+    items: ["MySQL"],
+  },
+  {
+    group: "CMS & Platforms",
+    description: "Content your team can manage.",
+    items: ["WordPress", "Sanity CMS"],
+  },
+  {
+    group: "Development Tools",
+    description: "Design, version control and collaboration.",
+    items: ["Git", "GitHub", "Figma"],
+  },
 ];
 
-export const techStackCategories = [
+/* ------------------------------------------------------------------ */
+/* Why Auvrion                                                         */
+/* ------------------------------------------------------------------ */
+
+export const strengths = [
   {
-    name: "Frontend & Mobile",
-    description: "Pixel-perfect, high-performance interfaces engineered for speed, internationalization, and accessibility.",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "React Native", "Swift (iOS)", "Kotlin (Android)", "Framer Motion"],
+    title: "Business-focused development",
+    copy: "Features are prioritized by the value they bring to your business, not by technical novelty.",
   },
   {
-    name: "Enterprise Backend & APIs",
-    description: "Robust, decoupled server architectures built for high-throughput concurrency and zero-downtime scalability.",
-    technologies: ["Go (Golang)", "Node.js / Bun", "Python / FastAPI", "Rust", "Java / Spring Boot", "GraphQL", "gRPC", "Event Sourcing"],
+    title: "Modern technology architecture",
+    copy: "Current, well-supported frameworks such as Next.js and Laravel, chosen to fit the project.",
   },
   {
-    name: "Data & Storage Systems",
-    description: "Architected for transactional integrity, analytical speed, and sovereign multi-region redundancy.",
-    technologies: ["PostgreSQL", "ClickHouse", "Redis Enterprise", "TimescaleDB", "Snowflake", "MongoDB", "Apache Kafka", "Elasticsearch"],
+    title: "Responsive user experiences",
+    copy: "Every interface is designed and tested for desktop, tablet and mobile.",
   },
   {
-    name: "Cloud, SRE & DevSecOps",
-    description: "Automated, reproducible infrastructure with bank-grade zero-trust isolation.",
-    technologies: ["Kubernetes (EKS/AKS)", "Terraform", "AWS", "Microsoft Azure", "Google Cloud", "Oracle Cloud KSA", "Docker", "Datadog"],
+    title: "Scalable solutions",
+    copy: "Code and data structures planned so the product can grow without a rebuild.",
   },
   {
-    name: "Applied AI & Machine Learning",
-    description: "State-of-the-art intelligent agents, semantic search, and private LLM deployments.",
-    technologies: ["PyTorch", "LangChain", "LlamaIndex", "Hugging Face", "Milvus / Pinecone", "OpenAI / Claude API", "Ollama Private Models"],
+    title: "Clear communication",
+    copy: "Agreed milestones, regular updates and direct contact with the people building your product.",
+  },
+  {
+    title: "Quality-focused development",
+    copy: "Reviewed code, cross-device testing and attention to performance before every release.",
+  },
+  {
+    title: "Long-term technical support",
+    copy: "Maintenance, updates and new features after launch, as your needs evolve.",
   },
 ];
 
-export const testimonials = [
+/* ------------------------------------------------------------------ */
+/* Process                                                             */
+/* ------------------------------------------------------------------ */
+
+export const processSteps = [
   {
-    quote:
-      "Auvrion Technologies approached our sovereign platform not as an external vendor, but as true co-founders. Their understanding of Saudi data sovereignty and Vision 2030 standards combined with Silicon Valley engineering rigor made them indispensable.",
-    name: "Eng. Fahad Al-Mutairi",
-    role: "Chief Technology Advisor",
-    org: "Saudi Sovereign Digital Program",
-    country: "Saudi Arabia",
+    step: "01",
+    title: "Discovery & Requirements",
+    copy: "We learn your goals, users and constraints, and document what the product must do.",
   },
   {
-    quote:
-      "The speed and elegance with which Auvrion delivered our private wealth advisory suite was astonishing. We replaced six disparate systems in under five months, and our clients immediately noted the world-class polish.",
-    name: "Marcus Vance-Holloway",
-    role: "Managing Director of Technology",
-    org: "Mayfair & DIFC Private Wealth Bank",
-    country: "United Kingdom & UAE",
+    step: "02",
+    title: "Planning & Strategy",
+    copy: "Scope, architecture, technology choices and milestones are agreed before work begins.",
   },
   {
-    quote:
-      "In high-stakes industrial telemetry, downtime costs millions. Auvrion rebuilt our real-time streaming infrastructure with Rust and Kafka. It hasn't dropped a single packet in two years of continuous operation.",
-    name: "Dr. Elena Rostova",
-    role: "VP of Global Digital Infrastructure",
-    org: "International Energy & Industrials Group",
-    country: "United States",
+    step: "03",
+    title: "UI/UX Design",
+    copy: "User flows, wireframes and interface designs, reviewed with you and refined.",
   },
+  {
+    step: "04",
+    title: "Development",
+    copy: "The product is built in iterations, with progress you can review along the way.",
+  },
+  {
+    step: "05",
+    title: "Testing & Quality Assurance",
+    copy: "Functional, cross-browser and device testing, plus performance checks.",
+  },
+  {
+    step: "06",
+    title: "Deployment & Support",
+    copy: "Launch to production, handover, and ongoing maintenance and improvements.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Contact                                                             */
+/* ------------------------------------------------------------------ */
+
+export const projectTypes = [
+  ...services.map((s) => s.title),
+  "Other / Not sure yet",
+];
+
+export const budgetRanges = [
+  "Under $5,000",
+  "$5,000 – $15,000",
+  "$15,000 – $50,000",
+  "$50,000+",
+  "Not sure yet",
 ];
 
 export const faqs = [
   {
-    question: "Where are Auvrion Technologies teams located and how do you operate globally?",
+    question: "How do we start a project with you?",
     answer:
-      "Auvrion operates through four strategic regional hubs: Riyadh (Saudi Arabia), Dubai (UAE), London (UK), and New York (USA). Our senior delivery leads and architects are on the ground in your time zone, backed by dedicated cross-functional engineering pods that provide seamless synchronous collaboration and round-the-clock progress.",
+      "Send us a short brief through the form or by email. We reply to discuss your goals, ask the questions needed to understand the scope, and then share a proposal with timeline and cost.",
   },
   {
-    question: "How do you ensure data residency and regulatory compliance in Saudi Arabia and the UAE?",
+    question: "Do you work with clients outside Pakistan?",
     answer:
-      "We design cloud architectures adhering strictly to Saudi National Cybersecurity Authority (NCA ECC & CCC) controls, Saudi SAMA banking frameworks, and UAE TDRA standards. We deploy on in-Kingdom cloud regions (such as Oracle Cloud Riyadh, Alibaba Cloud KSA, and Microsoft Azure UAE) with sovereign VPC isolation and certified data encryption at rest and in transit.",
+      "Yes. We work remotely with clients internationally, using email, video calls and shared project tools, and plan meetings around your working hours.",
   },
   {
-    question: "What is your engagement model and typical timeline to launch?",
+    question: "How long does a typical project take?",
     answer:
-      "We typically assemble dedicated cross-functional squads (Lead Architect, Senior Full-Stack Engineers, UX/UI Lead, QA & DevOps). Engagements range from high-impact 6-week architecture modernization sprints to comprehensive 3–9 month turnkey platform builds. We commit to working software demonstrated every two weeks from sprint one.",
+      "It depends on scope. A business website usually takes a few weeks; larger applications are planned in phases with agreed milestones. You will have a timeline before development starts.",
   },
   {
-    question: "Who owns the Intellectual Property (IP) and source code?",
+    question: "Can you improve or take over an existing website or application?",
     answer:
-      "You do. 100% of the source code, design systems, architectural schematics, deployment scripts, and intellectual property are owned by your organization from day one under comprehensive bilateral agreements and strict NDAs.",
+      "Yes. We can review an existing codebase, fix issues, add features or redesign the interface, depending on what the product needs.",
   },
   {
-    question: "Do you build bilingual English and Arabic applications?",
+    question: "Do you provide support after launch?",
     answer:
-      "Yes. Internationalization is in our DNA. We do not simply translate text; we engineer native bidirectional (LTR/RTL) design systems with custom Arabic typographic hierarchy, cultural UX adaptations, and localized payment and identity gateways.",
+      "Yes. We offer ongoing maintenance, updates and new feature development after a product goes live.",
   },
 ];

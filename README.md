@@ -2,7 +2,11 @@
 
 > **Technology Beyond Limits.**
 
-The official international corporate web platform for **Auvrion Technologies**, designed and engineered to attract sovereign, enterprise, and high-growth institutional clients across **Saudi Arabia, the United Arab Emirates, the United Kingdom, and the United States**.
+The official website for **AUVRION TECHNOLOGIES** — a software development company based in **Pakistan**, serving international clients remotely.
+
+**Contact:** AuvrionTechnologies@gmail.com
+
+> **Accuracy policy:** only verified company information belongs on this site. Do not add phone numbers, office addresses, branches, certifications, registrations, partnerships, testimonials or metrics unless they are real and verified. Company details live in `src/lib/content.ts`.
 
 ---
 
@@ -35,25 +39,39 @@ The official **AUVRION TECHNOLOGIES** brand mark, colors, and typography are str
 
 ---
 
-## 🌍 Strategic Hubs & International Practice
+## 🛠️ Site Structure
 
-| Hub | Jurisdiction | Focus Area | Timezone |
-|---|---|---|---|
-| **Riyadh** | Saudi Arabia (KSA) | Sovereign Digital Platforms, Vision 2030, Giga-projects, NCA ECC | AST (UTC+3) |
-| **Dubai** | UAE | DIFC/ADGM FinTech, AI Innovation, CBUAE Regulated Systems | GST (UTC+4) |
-| **London** | United Kingdom | Financial Services, WealthTech, FCA & UK GDPR Compliance | GMT/BST (UTC+0) |
-| **New York** | United States | Silicon Valley Cloud Architecture, Fortune 500, SOC 2 Type II | EST (UTC-5) |
+- **Pages**: Home, About, Services, Industries, Our Work, Technologies, Contact, Privacy, Terms.
+- **Content**: all copy, services, industries, projects and tech stack live in `src/lib/content.ts`.
+- **Sections**: reusable page sections in `src/components/sections/`.
+- **Our Work**: live client projects with screenshots in `public/projects/`. Stack tags are only shown where verified from the live site.
+- **Contact form**: validated inquiry form that posts to `/api/contact` (`src/app/api/contact/route.ts`), which emails the inquiry to the company inbox through Resend, with the visitor as reply-to. Includes server-side validation, a spam honeypot and basic rate limiting. If email delivery is not configured or fails, the form tells the visitor nothing was sent and offers to open their email app instead.
+- **SEO**: per-page metadata, canonical URLs, Open Graph image (`src/app/opengraph-image.tsx`), sitemap, robots and Organization JSON-LD.
 
 ---
 
-## 🛠️ Key Platform Features
+## 🧊 3D & Motion Layer
 
-1. **Synchronized Global Delivery Mesh**: Real-time multi-timezone clock displaying operational status across Riyadh, Dubai, London, and New York.
-2. **Interactive Scope & Architecture Estimator**: Real-time project simulator allowing enterprise C-level leads to configure platforms, regional compliance, squad sizes, and receive an instant blueprint with 1-click brief dispatch.
-3. **Enterprise Tech Radar**: Interactive architecture breakdown across Frontend, Backend APIs, Cloud & DevSecOps, Sovereign Data, and Applied AI.
-4. **Institutional Case Studies**: In-depth portfolio with verified metrics covering sovereign government portals, private wealth banking, industrial SCADA telemetry, and healthcare interoperability.
-5. **Confidential RFP & Brief Suite**: Lead capture system with optional bilateral mutual NDA countersignature guarantees and direct phone dispatch to regional desks.
-6. **Executive Dark/Light Visual Language**: High-contrast, glassmorphic floating headers, ambient radial light effects, and responsive layout across all device viewports.
+- **Hero 3D scene** (`src/components/three/heroScene.ts`): plain three.js, loaded on demand only on the homepage. Pauses when off-screen or when the tab is hidden.
+- **Fallbacks** (`src/lib/capabilities.ts`): devices without WebGL, with very few CPU cores or little memory, or with data saver on get a CSS 3D fallback instead. With reduced motion requested, the scene renders one still frame and all tilt, parallax and floating motion is off.
+- **Card tilt** (`src/components/motion/Tilt.tsx`): pointer-driven 3D tilt with a light reflection on service, industry and project cards. Mouse/trackpad only.
+- **Depth accents**: `DepthStage` (hero panel follows the cursor), `FloatingShapes` + `Shape3D` (CSS 3D cubes with scroll parallax), `Spotlight` (cursor light on dark headers).
+
+---
+
+## ✉️ Contact Form Email Setup
+
+1. Create a free account at [resend.com](https://resend.com). Sign up with **AuvrionTechnologies@gmail.com** so test emails can reach that inbox.
+2. In Resend, create an API key with *Sending access*.
+3. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`. Restart `npm run dev`.
+4. For production, add the same variable in your hosting provider (e.g. Vercel → Project → Settings → Environment Variables).
+5. Recommended before launch: verify your own domain in Resend and set `CONTACT_FROM_EMAIL` (e.g. `Auvrion Website <website@your-domain.com>`). Without a verified domain, Resend's test sender can only deliver to the address the Resend account was created with.
+
+---
+
+## 🌐 Site URL
+
+Set `NEXT_PUBLIC_SITE_URL` to the live domain (used for metadata, sitemap and robots). On Vercel the production domain is detected automatically.
 
 ---
 

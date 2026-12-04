@@ -8,20 +8,25 @@ type RevealProps = {
   className?: string;
   delay?: number;
   y?: number;
+  as?: "div" | "li";
 };
 
-export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) {
+/** Fades content up once as it enters the viewport. Disabled for reduced motion. */
+export function Reveal({ children, className, delay = 0, y = 20, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
+  const Tag = as === "li" ? motion.li : motion.div;
 
   return (
-    <motion.div
+    <Tag
       className={className}
-      initial={reduce ? false : { opacity: 0, y }}
+      // Same initial markup on server and client; reduced motion just makes
+      // the reveal instant instead of animated.
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={reduce ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
