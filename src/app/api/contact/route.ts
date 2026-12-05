@@ -6,7 +6,7 @@ import { inquirySubject, inquiryText, toInquiry, validateInquiry, type Inquiry }
  * (https://resend.com) using its REST API — no extra dependency.
  *
  * Environment variables (set in .env.local or your hosting provider):
- *   RESEND_API_KEY      required — Resend API key
+ *   RESEND_API_KEY      optional — Resend API key; without it, FormSubmit is used
  *   CONTACT_TO_EMAIL    optional — inbox that receives inquiries (default: company email)
  *   CONTACT_FROM_EMAIL  optional — sender, e.g. "Auvrion Website <hello@your-domain.com>"
  *                       (default: Resend's test sender, which can only deliver to the
@@ -58,6 +58,43 @@ function inquiryHtml(f: Inquiry) {
 </div>`;
 }
 
+/**
+ * Key-free fallback when RESEND_API_KEY is not set: FormSubmit
+ * (https://formsubmit.co). The first inquiry triggers a one-time activation
+ * email to `to`; after the owner clicks "Activate", inquiries are delivered.
+ */
+async function sendViaFormSubmit(f: Inquiry, to: string) {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://auvrion.vercel.app";
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", Origin: site, Referer: `${site}/contact` },
+      body: JSON.stringify({
+        _subject: inquirySubject(f),
+        _replyto: f.email.trim(),
+        _template: "table",
+        _captcha: "false",
+        Name: f.name.trim(),
+        Email: f.email.trim(),
+        Company: f.company.trim(),
+        "Project type": f.projectType,
+        Budget: f.budget || "Not specified",
+        "Project details": f.details.trim(),
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    const body = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+    if (!res.ok || String(body.success) !== "true") {
+      console.error(`[contact] FormSubmit responded ${res.status}: ${JSON.stringify(body).slice(0, 500)}`);
+      return Response.json({ error: "We could not send your inquiry.", code: "provider_error" }, { status: 502 });
+    }
+  } catch (err) {
+    console.error("[contact] FormSubmit request failed:", err);
+    return Response.json({ error: "We could not send your inquiry.", code: "provider_error" }, { status: 502 });
+  }
+  return Response.json({ ok: true });
+}
+
 export async function POST(request: Request) {
   let data: unknown;
   try {
@@ -86,12 +123,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return Response.json({ error: "Email delivery is not configured.", code: "not_configured" }, { status: 503 });
-  }
-
   const to = process.env.CONTACT_TO_EMAIL || company.email;
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return sendViaFormSubmit(inquiry, to);
+
   const from = process.env.CONTACT_FROM_EMAIL || `${company.name} Website <onboarding@resend.dev>`;
 
   try {
