@@ -50,7 +50,7 @@ export function ContactSection({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
               <span>
                 <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted">Based in</span>
                 <span className="mt-1 block font-semibold text-navy">
-                  {company.location} · Working with clients worldwide
+                  {company.location} · Working remotely worldwide
                 </span>
               </span>
             </div>

@@ -257,8 +257,8 @@ export const industries: Industry[] = [
     slug: "professional-services",
     title: "Professional Services",
     icon: "services",
-    copy: "Brand-led corporate websites and client tools for consulting, training and advisory firms.",
-    focus: ["Corporate websites", "Service portfolios", "Client portals"],
+    copy: "Brand-led corporate websites and online tools for consulting, training and advisory firms.",
+    focus: ["Corporate websites", "Service portfolios", "Customer portals"],
     relatedProject: "mprog",
   },
 ];
@@ -499,9 +499,9 @@ export const faqs = [
       "Send us a short brief through the form or by email. We reply to discuss your goals, ask the questions needed to understand the scope, and then share a proposal with timeline and cost.",
   },
   {
-    question: "Do you work with clients outside Pakistan?",
+    question: "Do you work with businesses outside Pakistan?",
     answer:
-      "Yes. We work remotely with clients internationally, using email, video calls and shared project tools, and plan meetings around your working hours.",
+      "Yes. We work remotely with businesses internationally, using email, video calls and shared project tools, and plan meetings around your working hours.",
   },
   {
     question: "How long does a typical project take?",

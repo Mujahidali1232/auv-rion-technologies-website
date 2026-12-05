@@ -23,7 +23,7 @@ export function WorkSection() {
           eyebrow="Our Work"
           theme="dark"
           title="Selected projects, live and in use."
-          intro="A selection of websites and applications we have developed for clients across mobility, healthcare, education, energy and professional services."
+          intro="A selection of websites and applications we have developed across mobility, healthcare, education, energy and professional services."
           align="split"
           action={
             <Button href="/work" variant="outline-light">

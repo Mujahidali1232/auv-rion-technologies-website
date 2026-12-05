@@ -62,7 +62,7 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-2.5 text-white/75">
               <MapPin size={16} className="mt-0.5 shrink-0 text-brand" />
-              {company.location} · Working with clients worldwide
+              {company.location} · Working remotely worldwide
             </li>
           </ul>
           <Link

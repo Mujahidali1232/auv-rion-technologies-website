@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 const facts = [
   { label: "Company", value: company.legalName },
   { label: "Focus", value: company.positioning },
-  { label: "Based in", value: `${company.location} · Working with clients worldwide` },
+  { label: "Based in", value: `${company.location} · Working remotely worldwide` },
   { label: "Contact", value: company.email },
 ];
 
@@ -59,7 +59,7 @@ export default function AboutPage() {
             </p>
             <p>
               We keep our technology stack focused, our communication direct and our process
-              transparent — so every client understands what is being built, why, and when it
+              transparent — so you always understand what is being built, why, and when it
               will be ready.
             </p>
           </div>

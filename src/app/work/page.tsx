@@ -18,7 +18,7 @@ export default function WorkPage() {
         crumb="Our Work"
         eyebrow="Our Work"
         title="Selected projects."
-        intro="Websites and applications we have developed for clients in mobility, healthcare, education, energy and professional services. Every project below is live — visit each one to see it in use."
+        intro="Websites and applications we have developed in mobility, healthcare, education, energy and professional services. Every project below is live — visit each one to see it in use."
       />
 
       <section className="section bg-canvas">
