@@ -15,6 +15,9 @@ import {
 
 type Status = "idle" | "sending" | "sent" | "fallback";
 
+/** FormSubmit form ID (the alias FormSubmit issues after activation; hides the inbox address). */
+const FORMSUBMIT_ID = "3f8059b6ebc0e1744aaf8be260491444";
+
 function initialType(param: string | null) {
   if (!param) return "";
   const match = services.find((s) => s.slug === param);
@@ -95,11 +98,38 @@ export function ContactForm() {
         setStatus("idle");
         return;
       }
-      // Email delivery is not configured or failed: let the visitor send it
-      // from their own email app instead.
-      setStatus("fallback");
+      // Server email is not configured or failed: deliver through FormSubmit,
+      // and only if that fails too, let the visitor use their own email app.
+      setStatus((await sendViaFormSubmit()) ? "sent" : "fallback");
     } catch {
-      setStatus("fallback");
+      setStatus((await sendViaFormSubmit()) ? "sent" : "fallback");
+    }
+  }
+
+  /** Key-free delivery via FormSubmit (https://formsubmit.co), from the browser. */
+  async function sendViaFormSubmit() {
+    if (honeypot.trim()) return true;
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ID}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: subject,
+          _replyto: fields.email.trim(),
+          _template: "table",
+          _captcha: "false",
+          Name: fields.name.trim(),
+          Email: fields.email.trim(),
+          Company: fields.company.trim(),
+          "Project type": fields.projectType,
+          Budget: fields.budget || "Not specified",
+          "Project details": fields.details.trim(),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      return res.ok && String(data.success) === "true";
+    } catch {
+      return false;
     }
   }
 
